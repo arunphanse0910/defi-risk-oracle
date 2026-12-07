@@ -1,0 +1,25 @@
+{
+  "name": "defi-risk-oracle-blockchain",
+  "version": "1.0.0",
+  "description": "Solidity contracts, tests, and scripts for the DeFi Risk Signal Oracle and Circuit Breaker sandbox project.",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "hardhat test --no-compile",
+    "compile": "node manual_compile.js",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "scenarios": "hardhat run scripts/scenarios.js --no-compile",
+    "gas-analysis": "hardhat run scripts/gas_analysis.js --no-compile",
+    "node": "hardhat node"
+  },
+  "keywords": ["defi", "oracle", "circuit-breaker", "solidity"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.29.1",
+    "solc": "^0.8.24"
+  }
+}

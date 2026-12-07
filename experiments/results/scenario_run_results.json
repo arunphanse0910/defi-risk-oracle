@@ -1,0 +1,40 @@
+[
+  {
+    "scenario": "1_approve_low_risk",
+    "score": 2100,
+    "decision": "APPROVED",
+    "gasUsed": "130266"
+  },
+  {
+    "scenario": "2_block_high_risk",
+    "score": 9200,
+    "decision": "BLOCKED",
+    "gasUsed": "150165"
+  },
+  {
+    "scenario": "3_unauthorized_oracle",
+    "result": "reverted",
+    "reason": "UnauthorizedOracle"
+  },
+  {
+    "scenario": "4_expired_signal",
+    "score": 2500,
+    "decision": "REJECTED",
+    "gasUsed": "148051"
+  },
+  {
+    "scenario": "5_model_version_change",
+    "auditEntries": 2
+  },
+  {
+    "scenario": "6_circuit_breaker",
+    "decisionWhilePaused": "REJECTED"
+  },
+  {
+    "scenario": "7_false_positive",
+    "score": 8700,
+    "decision": "BLOCKED",
+    "note": "Ground truth was low risk; AI mis-predicted high risk; policy correctly enforced the (wrong) published score.",
+    "gasUsed": "150177"
+  }
+]

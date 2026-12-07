@@ -1,0 +1,31 @@
+=== Deploying RiskOracleCircuitBreaker ===
+Deployed at: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Admin: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266  Oracle: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8  Attacker: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+
+=== Scenario 1: Approve a low-risk simulated action ===
+  -> low-risk action (score 0.21): gas=130266 decision=APPROVED
+
+=== Scenario 2: Block a high-risk simulated action ===
+  -> high-risk action (score 0.92): gas=150165 decision=BLOCKED
+
+=== Scenario 3: Reject an unauthorized oracle update ===
+  -> attacker publish correctly REVERTED with custom error: UnauthorizedOracle()
+
+=== Scenario 4: Reject an expired signal ===
+  Published low-risk signal with 5s TTL...
+  -> expired signal (score 0.25, but stale): gas=148051 decision=REJECTED
+
+=== Scenario 5: Model-version change reflected in audit record ===
+  -> model v1 (score 0.31): gas=130266 decision=APPROVED
+  -> model v2 (score 0.44): gas=113166 decision=APPROVED
+  Audit trail length for wallet_carol/recurring_transfer: 2
+    [0] score=3100 digest=0x6951ee2d... decision=APPROVED
+    [1] score=4400 digest=0x1236f5b1... decision=APPROVED
+
+=== Bonus: Circuit breaker pause/unpause ===
+  While paused, previously-approved action now previews as: REJECTED
+
+=== Bonus: False positive scenario ===
+  -> false-positive legit action (AI said 0.87): gas=150177 decision=BLOCKED
+
+All scenarios complete. Results saved to /home/claude/defi-risk-oracle/experiments/results/scenario_run_results.json

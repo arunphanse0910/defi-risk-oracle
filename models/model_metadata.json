@@ -1,0 +1,24 @@
+{
+  "model_version": "v1.0",
+  "model_type": "RandomForestClassifier",
+  "sklearn_params": {
+    "n_estimators": 200,
+    "max_depth": 8,
+    "min_samples_leaf": 3,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "features": [
+    "amount",
+    "wallet_age",
+    "transaction_frequency",
+    "failed_transactions",
+    "unique_counterparties",
+    "contract_interactions",
+    "amount_deviation"
+  ],
+  "target": "label",
+  "training_rows": 8000,
+  "model_digest_sha256": "377180d454019c4ff930f46f424326813fe99d31c2ac37ad69207ececbd2e9d7",
+  "trained_at_unix": 1791000430
+}

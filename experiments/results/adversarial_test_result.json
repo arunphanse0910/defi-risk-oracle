@@ -1,0 +1,36 @@
+{
+  "original_features": {
+    "amount": 85000,
+    "wallet_age": 12,
+    "transaction_frequency": 42,
+    "failed_transactions": 9,
+    "unique_counterparties": 38,
+    "contract_interactions": 21,
+    "amount_deviation": 4.72
+  },
+  "original_result": {
+    "risk_probability": 0.9886,
+    "onchain_score": 9886,
+    "prediction": "HIGH_RISK"
+  },
+  "original_policy_decision": "BLOCK",
+  "adversarial_features": {
+    "amount": 85000,
+    "wallet_age": 900,
+    "transaction_frequency": 42,
+    "failed_transactions": 0,
+    "unique_counterparties": 38,
+    "contract_interactions": 21,
+    "amount_deviation": 0.9
+  },
+  "adversarial_result": {
+    "risk_probability": 0.6329,
+    "onchain_score": 6329,
+    "prediction": "HIGH_RISK"
+  },
+  "adversarial_policy_decision": "APPROVE",
+  "score_shift": -0.3557,
+  "policy_threshold_used_in_demo": 0.7,
+  "policy_outcome_flipped": true,
+  "note": "Feature manipulation shifted the OFF-CHAIN model's probability estimate enough to flip the simulated policy outcome from BLOCK to APPROVE at threshold 0.7. The ON-CHAIN contract itself did not change at all: it still deterministically compares whatever bounded score it is given against the fixed threshold, checks oracle authorization, and checks freshness. The adversarial risk demonstrated here lives entirely in the off-chain AI layer, not the on-chain policy layer -- which is exactly the boundary this project is meant to make visible."
+}

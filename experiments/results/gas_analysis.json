@@ -1,0 +1,13 @@
+{
+  "publishRiskSignal_first_write": 138050,
+  "publishRiskSignal_overwrite": 49762,
+  "evaluateAction_approve": 130266,
+  "evaluateAction_block": 150177,
+  "evaluateAction_reject_missing": 108217,
+  "pause": 46662,
+  "unpause": 24734,
+  "updateOracle": 30510,
+  "updateThreshold": 30019,
+  "deployment_actual": 725928,
+  "deployment_estimate": 725928
+}

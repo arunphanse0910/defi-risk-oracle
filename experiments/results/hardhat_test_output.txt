@@ -1,0 +1,53 @@
+
+  RiskOracleCircuitBreaker
+    Deployment
+      ✔ sets admin, oracle, and threshold correctly
+    Scenario 1 - Approve a low-risk simulated action
+      ✔ approves when score is below threshold and signal is fresh
+    Scenario 2 - Block a high-risk simulated action
+      ✔ blocks when score is at/above threshold and signal is fresh
+    Scenario 3 - Reject an unauthorized oracle update
+      ✔ reverts when a non-oracle address tries to publish a signal
+    Scenario 4 - Reject an expired signal
+      ✔ rejects an action once the published signal has expired
+      ✔ rejects an action for which no signal was ever published
+    Scenario 5 - Model version change reflected in audit record
+      ✔ shows both model versions in the audit trail for the same subject/action
+    Validation and bounds
+      ✔ reverts if oracle tries to publish a score above MAX_SCORE
+      ✔ reverts if oracle tries to publish an already-expired timestamp
+    Circuit breaker
+      ✔ rejects ALL actions while paused, regardless of score
+      ✔ reverts if a non-admin tries to pause
+    Admin role management
+      ✔ allows admin to rotate the oracle address
+      ✔ allows admin to update the risk threshold
+    False positive scenario (policy correctness under model error)
+      ✔ BLOCKs a legitimate action when the AI incorrectly scores it as high risk -- policy still behaves correctly
+
+·--------------------------------------------------|---------------------------|-------------|-----------------------------·
+|               Solc version: 0.8.24               ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
+···················································|···························|·············|······························
+|  Methods                                                                                                                 │
+·····························|·····················|·············|·············|·············|···············|··············
+|  Contract                  ·  Method             ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  evaluateAction     ·     113166  ·     150177  ·     137553  ·            8  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  pause              ·          -  ·          -  ·      46662  ·            1  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  publishRiskSignal  ·      49764  ·     138064  ·     128253  ·            9  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  unpause            ·          -  ·          -  ·      24734  ·            1  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  updateOracle       ·          -  ·          -  ·      30522  ·            2  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker  ·  updateThreshold    ·          -  ·          -  ·      30019  ·            2  ·          -  │
+·····························|·····················|·············|·············|·············|···············|··············
+|  Deployments                                     ·                                         ·  % of limit   ·             │
+···················································|·············|·············|·············|···············|··············
+|  RiskOracleCircuitBreaker                        ·          -  ·          -  ·     725929  ·        1.2 %  ·          -  │
+·--------------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+
+  14 passing (1s)
+

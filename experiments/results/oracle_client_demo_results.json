@@ -1,0 +1,22 @@
+{
+  "source": "captured interactive local Hardhat demonstration",
+  "network": "Hardhat local",
+  "low_risk": {
+    "subject": "wallet_demo",
+    "action": "swap",
+    "risk_probability": 0.0795,
+    "onchain_score": 795,
+    "tx_hash": "040dde242f3419e03e39943da8d6cc35813d0b6dd89fb1507756377dc4c84856",
+    "gas_used": 44168,
+    "status": "success"
+  },
+  "high_risk": {
+    "subject": "wallet_high_risk",
+    "action": "swap",
+    "risk_probability": 0.9898,
+    "onchain_score": 9898,
+    "tx_hash": "eae3acd9388bab451b8235e4e8194247aab202b03e59a93170dc7cc244d75a3f",
+    "gas_used": 138068,
+    "status": "success"
+  }
+}

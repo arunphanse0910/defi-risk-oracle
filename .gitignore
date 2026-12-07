@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+*.pyc
+blockchain/cache/
+blockchain/artifacts/
+.DS_Store
